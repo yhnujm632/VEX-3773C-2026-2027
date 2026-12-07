@@ -1,7 +1,7 @@
 import io
 import sys
 from VEXLib.Util.Logging import Logger
-from src.Constants import LoggingPreferences
+from Constants import LoggingPreferences
 
 
 def main(brain, robot_file):
