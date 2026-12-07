@@ -4,7 +4,6 @@ from math import sin, cos, pi
 import time
 import pathlib
 
-#from . import Constants, Geometry
 from VEXLib.Geometry.Translation1d import Translation1d
 from VEXLib.Geometry.Rotation2d import Rotation2d
 from VEXLib.Geometry.Translation2d import Translation2d
@@ -60,10 +59,8 @@ class Canvas:
         self.player.pendown()
         self.player.begin_fill()
 
-        x = 0
-        while x in range(0, len(robot_corners)):
-            self.player.goto(robot_corners[x])
-            x += 1
+        for _ in range(len(robot_corners)):
+            self.player.goto(robot_corners[_])
 
         self.player.end_fill()
 
@@ -73,10 +70,8 @@ class Canvas:
         self.player.pendown()
         self.player.begin_fill()
 
-        x = 0
-        while x in range(0, 2):
-            self.player.goto(robot_corners[x])
-            x += 1
+        for _ in range(2):
+            self.player.goto(robot_corners[_])
 
         self.player.end_fill()
 
@@ -87,9 +82,9 @@ class Canvas:
 
 
 
-h=Canvas()
+h = Canvas()
 r = 0
-while r in range(0, 600):
+for r in range(0, 600):
     h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
     r += 1
     time.sleep(0.01)

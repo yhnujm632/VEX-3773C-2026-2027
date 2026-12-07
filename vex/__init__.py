@@ -1355,13 +1355,13 @@ class Brain:
 
     def __init__(self, *args):
         self._index = 31
-        self.screen: Brain.Lcd = Brain.Lcd()
+        self.screen = self.Lcd()
         """ An instance of the Lcd class"""
         self.timer = Timer()
         """ An instance of the Timer class"""
-        self.battery = Brain.Battery()
+        self.battery = self.Battery()
         """ An instance of the Battery class"""
-        self.sdcard = Brain.Sdcard()
+        self.sdcard = self.Sdcard()
         """ An instance of the Sdcard class"""
         self.three_wire_port = Triport(Ports.PORT22)
         """ An instance of the Triport (3wire) class"""

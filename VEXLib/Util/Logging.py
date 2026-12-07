@@ -4,6 +4,7 @@ import sys
 from VEXLib.Util.Shelf import Shelf
 
 from VEXLib.Util import time
+from src.Constants import LoggingPreferences
 from vex import Brain
 
 
@@ -43,7 +44,7 @@ class Logger:
         self.current_index = (
             index
             if index is not None
-            else Shelf("logs/startup_count.csv").get("startup_count", 0)
+            else Shelf(LoggingPreferences.STARTUP_COUNT_LOG_PATH).get("startup_count", 0)
         )
         self.log_file_path = "{log_name}-{index}.binlog".format(
             log_name=log_name, index=self.current_index

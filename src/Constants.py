@@ -5,7 +5,22 @@ from VEXLib.Geometry.Velocity1d import Velocity1d
 from VEXLib.Sensors.Controller import ControlStyles
 from vex import Ports, GearSetting, Brain, Colordesc
 
-NO_LOGGING = True
+class LoggingPreferences:
+    NO_LOGGING = True
+    PARENT_FOLDER = "logs/"
+    DRIVETRAIN_LOG_PATH = "logs/Drivetrain"
+    DEBUG_LOG_PATH = "logs/DrivetrainDebug"
+    ROBOT_LOG_PATH = "logs/robot"
+    JOYSTICK_CALIBRATION_LOG_PATH = "logs/joystick_calibrations"
+    TELEMETRY_LOG_PATH = "logs/telemetry"
+    ERROR_LOG_PATH = "logs/error"
+    AUTONOMOUS_LOG_PATH = "logs/Autonomous"
+    LEFT_DRIVETRAIN_LOG_PATH = "logs/left_drivetrain.csv"
+    RIGHT_DRIVETRAIN_LOG_PATH = "logs/right_drivetrain.csv"
+    LEFT_I_DRIVETRAIN_LOG_PATH = "logs/left_{}_drivetrain.csv"
+    RIGHT_I_DRIVETRAIN_LOG_PATH = "logs/right_{}_drivetrain.csv"
+    SPEED_PID_DATA_LOG_PATH = "logs/speed_pid_data.csv"
+    STARTUP_COUNT_LOG_PATH = "logs/startup_count.csv"
 
 class PIDGains:
     def __init__(self, kp, ki, kd):

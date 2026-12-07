@@ -8,13 +8,13 @@ from VEXLib.Geometry.Translation1d import Translation1d
 from VEXLib.Geometry.Velocity1d import Velocity1d
 from TankDrivetrain import TimeBasedCommand
 import VEXLib.Util.time as time
-from Constants import IntakeConstants
+from Constants import IntakeConstants, LoggingPreferences
 from vex import Color, Thread, DEGREES
 
 if False:
     from CompetitionRobot import Robot
 
-autonomous_log = Logger("logs/Autonomous")
+autonomous_log = Logger(LoggingPreferences.AUTONOMOUS_LOG_PATH)
 
 def bad_color(robot):
     if robot.alliance_color == Color.RED:

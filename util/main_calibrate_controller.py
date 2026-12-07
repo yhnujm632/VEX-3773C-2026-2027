@@ -4,11 +4,12 @@ import VEXLib.Util.time as time
 from VEXLib.Geometry.GeometryUtil import hypotenuse
 from VEXLib.Sensors.Controller import Controller
 from VEXLib.Util.Logging import TimeSeriesLogger
+from src.Constants import LoggingPreferences
 from vex import Brain
 
 
 def main(brain: Brain, _):
-    main_log = Logger("logs/joystick_calibrations")
+    main_log = Logger(LoggingPreferences.JOYSTICK_CALIBRATION_LOG_PATH)
     controller = Controller()
     left_stick_logger = TimeSeriesLogger("left_stick", ["x", "y"])
     right_stick_logger = TimeSeriesLogger("right_stick", ["x", "y"])

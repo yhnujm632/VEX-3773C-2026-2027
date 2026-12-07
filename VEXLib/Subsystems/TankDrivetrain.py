@@ -3,7 +3,6 @@ import json
 from VEXLib.Kinematics.TankOdometry import TankOdometry
 
 import VEXLib.Math.MathUtil as MathUtil
-from Constants import DrivetrainProperties, NO_LOGGING
 from VEXLib.Algorithms.LinearRegressor import LinearRegressor
 from VEXLib.Algorithms.PID import PIDController
 from VEXLib.Algorithms.PIDF import PIDFController
@@ -22,16 +21,16 @@ from VEXLib.Util.Logging import Logger, TimeSeriesLogger
 from VEXLib.Util.motor_analysis import collect_power_relationship_data
 from Logging import NoLogger
 
-from Constants import DefaultPreferences
+from src.Constants import *
 from vex import DEGREES, Thread
 
 
-if NO_LOGGING:
-    drivetrain_log = NoLogger("logs/Drivetrain")
-    debug_log = NoLogger("logs/DrivetrainDebug")
+if LoggingPreferences.NO_LOGGING:
+    drivetrain_log = NoLogger(LoggingPreferences.DRIVETRAIN_LOG_PATH)
+    debug_log = NoLogger(LoggingPreferences.DEBUG_LOG_PATH)
 else:
-    drivetrain_log = Logger("logs/Drivetrain")
-    debug_log = Logger("logs/DrivetrainDebug")
+    drivetrain_log = Logger(LoggingPreferences.DRIVETRAIN_LOG_PATH)
+    debug_log = Logger(LoggingPreferences.DEBUG_LOG_PATH)
 
 
 class TimeBasedCommand:
@@ -453,11 +452,11 @@ class Drivetrain:
         self.log.trace("Entering measure_properties")
         self.log.info("Measuring drivetrain properties...")
         collect_power_relationship_data(
-            "logs/left_drivetrain.csv", self.left_motors
+            LoggingPreferences.LEFT_DRIVETRAIN_LOG_PATH, self.left_motors
         )
         self.log.info("Measured left drivetrain properties...")
         collect_power_relationship_data(
-            "logs/right_drivetrain.csv", self.right_motors
+            LoggingPreferences.LEFT_DRIVETRAIN_LOG_PATH, self.right_motors
         )
         self.log.info("Measured right drivetrain properties...")
 
@@ -497,7 +496,7 @@ class Drivetrain:
     def verify_speed_pid(self):
         self.log.trace("Entering verify_speed_pid")
         self.log.info("Initializing time series logger")
-        speed_logger = TimeSeriesLogger("logs/speed_pid_data.csv", self.debug().keys())
+        speed_logger = TimeSeriesLogger(LoggingPreferences.SPEED_PID_DATA_LOG_PATH, self.debug().keys())
 
         self.log.info("Start verifying speed PID")
         self.set_speed(

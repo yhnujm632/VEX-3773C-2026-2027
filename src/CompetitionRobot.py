@@ -9,14 +9,14 @@ from Intake import Intake
 from Vision import Vision
 
 # This gets done first so any loggers that are created during imports use the updated index
-startup_count = Shelf("logs/startup_count.csv")
+startup_count = Shelf(LoggingPreferences.STARTUP_COUNT_LOG_PATH)
 startup_count.set("startup_count", startup_count.get("startup_count", -1) + 1)
-if NO_LOGGING:
-    robot_log = NoLogger("logs/robot")
-    telemetry_log = NoLogger("logs/telemetry")
+if LoggingPreferences.NO_LOGGING:
+    robot_log = NoLogger(LoggingPreferences.ROBOT_LOG_PATH)
+    telemetry_log = NoLogger(LoggingPreferences.TELEMETRY_LOG_PATH)
 else:
-    robot_log = Logger("logs/robot")
-    telemetry_log = Logger("logs/telemetry")
+    robot_log = Logger(LoggingPreferences.ROBOT_LOG_PATH)
+    telemetry_log = Logger(LoggingPreferences.TELEMETRY_LOG_PATH)
 
 
 import io

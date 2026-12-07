@@ -3,7 +3,7 @@ import math
 
 import VEXLib
 import VEXLib.Math.MathUtil as MathUtil
-from Constants import DrivetrainProperties, NO_LOGGING, DefaultPreferences, CompetitionSmartPorts
+from Constants import DrivetrainProperties, LoggingPreferences, DefaultPreferences, CompetitionSmartPorts
 from VEXLib.Util.Logging import NoLogger
 from VEXLib.Algorithms.LinearRegressor import LinearRegressor
 from VEXLib.Algorithms.PID import PIDController
@@ -27,12 +27,12 @@ from vex import DEGREES, Thread, Distance, DistanceUnits
 
 SmartPorts = CompetitionSmartPorts
 
-if NO_LOGGING:
-    drivetrain_log = NoLogger("logs/Drivetrain")
-    debug_log = NoLogger("logs/DrivetrainDebug")
+if LoggingPreferences.NO_LOGGING:
+    drivetrain_log = NoLogger(LoggingPreferences.DRIVETRAIN_LOG_PATH)
+    debug_log = NoLogger(LoggingPreferences.DEBUG_LOG_PATH)
 else:
-    drivetrain_log = Logger("logs/Drivetrain")
-    debug_log = Logger("logs/DrivetrainDebug")
+    drivetrain_log = Logger(LoggingPreferences.DRIVETRAIN_LOG_PATH)
+    debug_log = Logger(LoggingPreferences.DEBUG_LOG_PATH)
 
 
 class TimeBasedCommand:
@@ -729,19 +729,19 @@ class Drivetrain:
         if each_motor:
             for i, motor in VEXLib.Util.enumerate(self.left_motors):
                 collect_power_relationship_data(
-                    "logs/left_{}_drivetrain.csv".format(i), [self.left_motors[i]]
+                    LoggingPreferences.LEFT_I_DRIVETRAIN_LOG_PATH.format(i), [self.left_motors[i]]
                 )
             for i, motor in VEXLib.Util.enumerate(self.right_motors):
                 collect_power_relationship_data(
-                    "logs/right_{}_drivetrain.csv".format(i), [self.right_motors[i]]
+                    LoggingPreferences.RIGHT_I_DRIVETRAIN_LOG_PATH.format(i), [self.right_motors[i]]
                 )
         else:
             collect_power_relationship_data(
-                "logs/left_drivetrain.csv", self.left_motors
+                LoggingPreferences.LEFT_DRIVETRAIN_LOG_PATH, self.left_motors
             )
             self.log.info("Measured left drivetrain properties...")
             collect_power_relationship_data(
-                "logs/right_drivetrain.csv", self.right_motors
+                LoggingPreferences.LEFT_DRIVETRAIN_LOG_PATH, self.right_motors
             )
         self.log.info("Measured right drivetrain properties...")
 
@@ -783,7 +783,7 @@ class Drivetrain:
         self.left_drivetrain_PID.pid_gains = DefaultPreferences.PIDF_GAINS_LEFT_AUTO
         self.right_drivetrain_PID.pid_gains = DefaultPreferences.PIDF_GAINS_RIGHT_AUTO
         self.log.info("Initializing time series logger")
-        speed_logger = TimeSeriesLogger("logs/speed_pid_data.csv", self.debug().keys())
+        speed_logger = TimeSeriesLogger(LoggingPreferences.SPEED_PID_DATA_LOG_PATH, self.debug().keys())
 
         self.log.info("Start verifying speed PID")
         self.set_speed(

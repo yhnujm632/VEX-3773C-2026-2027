@@ -4,7 +4,7 @@ from vex import Brain
 class RobotBase:
     """
     This is the basic representation of a robot
-    It has a brain and methods to be called when it's state changes
+    It has a brain and methods to be called when its state changes
     """
 
     def __init__(self, brain: Brain):

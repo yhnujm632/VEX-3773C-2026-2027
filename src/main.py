@@ -1,10 +1,11 @@
 import io
 import sys
 from VEXLib.Util.Logging import Logger
+from src.Constants import LoggingPreferences
 
 
 def main(brain, robot_file):
-    error_log = Logger("logs/error", 0)
+    error_log = Logger(LoggingPreferences.ERROR_LOG_PATH, 0)
     error_log.info("Starting Robot")
     error_log.flush_logs()
     try:
