@@ -1,6 +1,5 @@
 # Project exclude paths
-/.idea/workspace.xml
-/.idea/misc.xml
+/.idea/
 /src/autocomplete/
 /venv/
 /.venv/

@@ -1,4 +1,5 @@
 import argparse
+import os.path
 import sys
 import time
 from subprocess import CalledProcessError
@@ -194,7 +195,7 @@ def main():
             while True:
                 try:
                     time.sleep(0.25)
-                    unmount_drive(os.path.join(POSIX_MOUNT_POINT_DIR, vex_disk_path))
+                    unmount_drive(vex_disk)
                     break
                 except CalledProcessError:
                     console.print(

@@ -180,19 +180,19 @@ def find_vex_disk(
     failure_count = 0
     while failure_count <= max_attempts:
         for disk in get_removable_disks(POSIX_MOUNT_POINT_DIR):
-            if drive_identifier_string in disk.name:
+            if drive_identifier_string in disk.path:
                 return disk
         failure_count += 1
         time.sleep(time_between_attempts)
     return None
 
 
-def unmount_drive(drive_path: str) -> None:
+def unmount_drive(disk: RemovableDisk) -> None:
     """
     Unmount the specified drive.
 
     Args:
-        drive_path: The path of the drive to unmount.
+        disk: The RemovableDisk object containing the path of the drive to unmount.
 
     Raises:
         subprocess.CalledProcessError: If the unmount command fails.
@@ -200,10 +200,10 @@ def unmount_drive(drive_path: str) -> None:
     if os.name == "nt":
         eject_command = (
             f"powershell $driveEject = New-Object -comObject Shell.Application;"
-            f"$driveEject.Namespace(17).ParseName('''{drive_path}''').InvokeVerb('''Eject''')"
+            f"$driveEject.Namespace(17).ParseName('{disk.name}').InvokeVerb('Eject')"
         )
     else:
-        eject_command = ["umount", drive_path]
+        eject_command = ["umount", os.path.join(POSIX_MOUNT_POINT_DIR, disk.path)]
 
     subprocess.run(eject_command, check=True)
 
