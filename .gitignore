@@ -6,3 +6,5 @@
 /logs/
 /sim/drivetrain/logs
 output-test.txt
+*.iml
+*.py[codz]
