@@ -3,6 +3,7 @@ import _tkinter
 from math import sin, cos, pi
 import time
 import pathlib
+from queue import Queue
 
 from VEXLib.Geometry.Translation1d import Translation1d
 from VEXLib.Geometry.Rotation2d import Rotation2d
@@ -82,11 +83,11 @@ class Canvas:
 
 
 
-h = Canvas()
-r = 0
-for r in range(0, 600):
-    h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
-    r += 1
-    time.sleep(0.01)
-#h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
-g = input("sdfdf")
+# h = Canvas()
+# r = 0
+# for r in range(0, 600):
+#     h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
+#     r += 1
+#     time.sleep(0.01)
+# #h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
+# g = input("sdfdf")

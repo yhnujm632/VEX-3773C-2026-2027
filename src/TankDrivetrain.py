@@ -3,7 +3,7 @@ import math
 
 import VEXLib
 import VEXLib.Math.MathUtil as MathUtil
-from Constants import DrivetrainProperties, LoggingPreferences, DefaultPreferences, CompetitionSmartPorts
+from Constants import DrivetrainProperties, LoggingPreferences, DefaultPreferences, CompetitionSmartPorts, IS_SIMULATING
 from VEXLib.Util.Logging import NoLogger
 from VEXLib.Algorithms.LinearRegressor import LinearRegressor
 from VEXLib.Algorithms.PID import PIDController
@@ -21,13 +21,16 @@ from VEXLib.Math import clamp, average, is_near
 from VEXLib.Motor import Motor
 from VEXLib.Units import Units
 from VEXLib.Util import time
-from VEXLib.Util.Logging import Logger, TimeSeriesLogger
+from VEXLib.Util.Logging import Logger, TimeSeriesLogger, SimulatedLogger
 from VEXLib.Util.motor_analysis import collect_power_relationship_data
 from vex import DEGREES, Thread, Distance, DistanceUnits
 
 SmartPorts = CompetitionSmartPorts
 
-if LoggingPreferences.NO_LOGGING:
+if IS_SIMULATING:
+    drivetrain_log = SimulatedLogger(LoggingPreferences.DRIVETRAIN_LOG_PATH)
+    debug_log = SimulatedLogger(LoggingPreferences.DEBUG_LOG_PATH)
+elif LoggingPreferences.NO_LOGGING:
     drivetrain_log = NoLogger(LoggingPreferences.DRIVETRAIN_LOG_PATH)
     debug_log = NoLogger(LoggingPreferences.DEBUG_LOG_PATH)
 else:

@@ -1,18 +1,34 @@
 import sys
 
-from src import Constants
+from Geometry.Pose2d import Pose2d
+from Geometry.Translation2d import Translation2d
+from sim.drivetrain.Canvas import Canvas
+from pathlib import Path
+
+from sim.drivetrain.SimulatedInertial import SimulatedInertial
+from vex import Ports
+from Geometry.Translation1d import Translation1d
+
+src_path = Path(__file__).resolve().parents[2] / "src"
+sys.path.insert(0, str(src_path))
+
+import Constants
+
 Constants.LoggingPreferences.STARTUP_COUNT_LOG_PATH = "sim/drivetrain/logs/startup_count.csv"
 Constants.LoggingPreferences.DRIVETRAIN_LOG_PATH = "sim/drivetrain/logs/Drivetrain"
 Constants.LoggingPreferences.DEBUG_LOG_PATH = "sim/drivetrain/logs/DrivetrainDebug"
+Constants.IS_SIMULATING = True
 sys.modules['Constants'] = Constants
-from src import Intake, Vision
+import Intake, Vision
 sys.modules['Intake'], sys.modules['Vision'] = Intake, Vision
-from src import TankDrivetrain
+import TankDrivetrain
 sys.modules['TankDrivetrain'] = TankDrivetrain
-from src.CompetitionRobot import Robot
+
+
+from CompetitionRobot import Robot
 sys.modules['Robot'] = Robot
 from sim.drivetrain.SimulatedDrivetrain import SimulatedDrivetrain
-from src.AutonomousRoutines import *
+from AutonomousRoutines import *
 from sim.drivetrain.SimulatedRobot import SimulatedRobot
 from sim.drivetrain.SimulatedBrain import SimulatedBrain
 
@@ -20,13 +36,9 @@ from sim.drivetrain.SimulatedBrain import SimulatedBrain
 class Simulator:
     def __init__(self, autonomous_routine: AutonomousRoutine):
         self.autonomous_routine = autonomous_routine
-        self.autonomous_routine.robot = SimulatedRobot(SimulatedBrain())
-        self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain()
-
-    def set_autonomous_routine(self, autonomous_routine: AutonomousRoutine):
-        autonomous_routine.robot = SimulatedRobot(SimulatedBrain())
-        self.autonomous_routine = autonomous_routine
-        self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain()
+        #self.autonomous_routine.robot = SimulatedRobot(SimulatedBrain())
+        self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain([], [], SimulatedInertial(Ports.PORT20), update_velocities=self.autonomous_routine.robot.update_velocities)
+        #self.canvas = Canvas()
 
     def execute(self):
         self.autonomous_routine.execute()
@@ -41,7 +53,18 @@ class Test(AutonomousRoutine):
         return Rotation2d.from_degrees(0)
 
     def execute(self):
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_inches(24), 0)
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_meters(1), 0)
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_meters(-3), 0)
 
-g = Simulator(Test)
-g.execute()
+sim_robot = SimulatedRobot(SimulatedBrain())
+g = Simulator(Test(sim_robot))
+
+h = Canvas()
+r = 0
+for r in range(0, 600):
+    h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
+    r += 1
+    time.sleep(0.01)
+#h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
+i = input()
+#g.execute()

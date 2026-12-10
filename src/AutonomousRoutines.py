@@ -8,7 +8,7 @@ from VEXLib.Geometry.Translation1d import Translation1d
 from VEXLib.Geometry.Velocity1d import Velocity1d
 from TankDrivetrain import TimeBasedCommand
 import VEXLib.Util.time as time
-from Constants import IntakeConstants, LoggingPreferences
+from Constants import IntakeConstants, LoggingPreferences, IS_SIMULATING
 from vex import Color, Thread, DEGREES
 
 if False:
@@ -24,7 +24,7 @@ def bad_color(robot):
 
 class AutonomousRoutine:
     name = "AutonomousRoutine"
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         self.robot = robot
 
     def __repr__(self):
@@ -67,7 +67,7 @@ class AutonomousRoutine:
 
 class Drive(AutonomousRoutine):
     name = "Drive"
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         super().__init__(robot)
 
     @staticmethod
@@ -81,7 +81,7 @@ class Drive(AutonomousRoutine):
 
 class LeftAllianceGoal(AutonomousRoutine):
     name = "Left Alliance Goal"
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         super().__init__(robot)
 
     @staticmethod
@@ -99,7 +99,7 @@ class LeftAllianceGoal(AutonomousRoutine):
 
 class Left2AllianceGoal(AutonomousRoutine):
     name = "Left 2 Alliance Goal"
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         super().__init__(robot)
 
     @staticmethod
@@ -128,7 +128,7 @@ class Left2AllianceGoal(AutonomousRoutine):
 
 class RightAllianceGoal(AutonomousRoutine):
     name = "Right Alliance Goal"
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         super().__init__(robot)
 
     @staticmethod
@@ -147,7 +147,7 @@ class RightAllianceGoal(AutonomousRoutine):
 class Right2AllianceGoal(AutonomousRoutine):
     name = "Right 2 Alliance Goal"
 
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         super().__init__(robot)
 
     @staticmethod
@@ -176,7 +176,7 @@ class Right2AllianceGoal(AutonomousRoutine):
 
 class Square(AutonomousRoutine):
     name = "Square"
-    def __init__(self, robot: Robot):
+    def __init__(self, robot: "Robot"):
         super().__init__(robot)
 
     @staticmethod

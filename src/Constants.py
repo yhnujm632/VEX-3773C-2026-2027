@@ -5,6 +5,8 @@ from VEXLib.Geometry.Velocity1d import Velocity1d
 from VEXLib.Sensors.Controller import ControlStyles
 from vex import Ports, GearSetting, Brain, Colordesc
 
+IS_SIMULATING = False
+
 class LoggingPreferences:
     NO_LOGGING = True
     PARENT_FOLDER = "logs/"

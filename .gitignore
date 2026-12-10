@@ -5,3 +5,4 @@
 /.venv/
 /logs/
 /sim/drivetrain/logs
+output-test.txt

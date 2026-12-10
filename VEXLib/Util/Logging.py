@@ -238,6 +238,15 @@ class NoLogger(Logger):
     def log(self, *parts, log_level=LogLevel.INFO):
         pass
 
+class SimulatedLogger(Logger):
+    def __init__(self, log_name, index=None, flush_threshold=512, is_logging=False):
+        super().__init__(log_name, index=None, flush_threshold=512)
+        self.is_logging = is_logging
+    def log(self, *parts, log_level=LogLevel.INFO):
+        if self.is_logging:
+            message_bytes = " ".join(map(str, parts))
+            print(f"[SimulatedLogger]:\t{message_bytes}")
+
 def format_time(seconds):
     millis = int((seconds % 1) * 1000)
     seconds = int(seconds)

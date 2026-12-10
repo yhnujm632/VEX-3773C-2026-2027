@@ -1,8 +1,4 @@
 import time
-import sys
-
-from src import Constants
-sys.modules['Constants'] = Constants
 
 from Algorithms.TrapezoidProfile import TrapezoidProfile, Constraints, State
 from Geometry.Rotation2d import Rotation2d
@@ -10,15 +6,18 @@ from Geometry.Translation1d import Translation1d
 from Math import MathUtil
 from Motor import Motor
 from Units import Units
-from src.Constants import DrivetrainProperties
-from src.TankDrivetrain import Drivetrain
+from Constants import DrivetrainProperties
+from TankDrivetrain import Drivetrain
+from sim.drivetrain import SimulatedInertial
+from vex import Ports
 
 
 class SimulatedDrivetrain(Drivetrain):
-    def __init__(self, *args):
+    def __init__(self, *args, update_velocities):
         super().__init__(*args)
         self.left_distance = Translation1d.from_centimeters(0)
         self.right_distance = Translation1d.from_centimeters(0)
+        self.update_velocities = update_velocities
 
     def get_left_distance(self) -> Translation1d:
         return self.left_distance
@@ -106,9 +105,10 @@ class SimulatedDrivetrain(Drivetrain):
         elapsed_time = 0
         left_output_speed = 0
         right_output_speed = 0
-
         while True:
-            time_interval = time.time() - elapsed_time
+            time_interval = time.time() - elapsed_time - start_time
+
+            self.update_velocities(left_output_speed, right_output_speed, time_interval)
             self.left_distance += Translation1d.from_meters(time_interval * left_output_speed)
             self.right_distance += Translation1d.from_meters(time_interval * right_output_speed)
 
@@ -168,11 +168,17 @@ class SimulatedDrivetrain(Drivetrain):
                 time_exceeded = (
                         elapsed_time >= total_time + max_extra_time
                 )
-            if elapsed_time >= total_time or (is_near_end or time_exceeded):
+            if is_near_end or time_exceeded:
                 if time_exceeded:
                     self.log.warn("time_exceeded")
+                elif is_near_end:
+                    pass
+                    #print("isnearend")
+                else:
+                    pass
+                    #print(elapsed_time >= total_time)
                 break
-            print(self.left_distance.to_meters(), self.right_distance.to_meters())
+            time.sleep(0.01)
         if not dont_stop:
             self.set_speed_zero_to_one(0, 0)
             self.set_powers(0, 0)
