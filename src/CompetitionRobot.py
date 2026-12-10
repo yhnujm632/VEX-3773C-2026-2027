@@ -105,7 +105,8 @@ class Robot(RobotBase):
             Motor(SmartPorts.ELEVATOR_MOTOR_1, GearRatios.ELEVATOR_MOTOR_1, True),
             Motor(SmartPorts.ELEVATOR_MOTOR_2, GearRatios.ELEVATOR_MOTOR_2, False),
             Motor(SmartPorts.FLOATING_INTAKE_MOTOR, GearRatios.FLOATING_INTAKE_MOTOR, True),
-            Motor(SmartPorts.CLAW_MOTOR, GearRatios.CLAW_MOTOR, True)
+            Motor(SmartPorts.CLAW_MOTOR, GearRatios.CLAW_MOTOR, True),
+            DigitalOut(ThreeWirePorts.CLAW_PISTON)
         )
 
         self.screen = ScrollingScreen(self.brain.screen, Buffer(20))

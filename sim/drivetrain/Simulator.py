@@ -38,7 +38,9 @@ class Simulator:
         self.autonomous_routine = autonomous_routine
         #self.autonomous_routine.robot = SimulatedRobot(SimulatedBrain())
         self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain([], [], SimulatedInertial(Ports.PORT20), update_velocities=self.autonomous_routine.robot.update_velocities)
-        #self.canvas = Canvas()
+        self.canvas = Canvas()
+
+        self.canvas.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(0)))
 
     def execute(self):
         self.autonomous_routine.execute()
@@ -59,12 +61,6 @@ class Test(AutonomousRoutine):
 sim_robot = SimulatedRobot(SimulatedBrain())
 g = Simulator(Test(sim_robot))
 
-h = Canvas()
-r = 0
-for r in range(0, 600):
-    h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
-    r += 1
-    time.sleep(0.01)
 #h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
-i = input()
+#i = input()
 #g.execute()

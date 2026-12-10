@@ -91,6 +91,7 @@ class ThreeWirePorts:
     RAISE_SOLENOID = brain.three_wire_port.g
     PISTON_ACTUATOR_SOLENOID = brain.three_wire_port.b
     HOOD_SOLENOID = brain.three_wire_port.c
+    CLAW_PISTON = brain.three_wire_port.a
 
 
 class GearRatios:
