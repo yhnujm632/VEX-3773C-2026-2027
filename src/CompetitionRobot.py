@@ -373,13 +373,13 @@ class Robot(RobotBase):
 
         self.controller.buttonLeft.pressed(lambda: (self.intake.lower_elevator()))
 
-        self.controller.buttonB.pressed(self.intake.score)
-
         self.controller.buttonR2.pressed(lambda: (self.intake.run_claw_motor(1)))
         self.controller.buttonR2.released(self.intake.stop_claw_motor)
 
         self.controller.buttonR1.pressed(lambda: (self.intake.run_claw_motor(-1)))
         self.controller.buttonR1.released(self.intake.stop_claw_motor)
+
+        self.controller.buttonL1.pressed(self.intake.toggle_claw_piston)
 
 
     @robot_log.logged

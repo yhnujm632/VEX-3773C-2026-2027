@@ -7,7 +7,8 @@ from vex import DigitalOut, TorqueUnits, PERCENT, Color, Optical, Thread, FORWAR
 
 
 class Intake:
-    def __init__(self, elevator_motor_1: Motor, elevator_motor_2: Motor, intake_motor: Motor, claw_motor: Motor):
+    def __init__(self, elevator_motor_1: Motor, elevator_motor_2: Motor, intake_motor: Motor, claw_motor: Motor, claw_piston: DigitalOut):
+        self.claw_piston = claw_piston
         self.elevator_motor_1 = elevator_motor_1
         self.elevator_motor_2 = elevator_motor_2
         self.intake_motor = intake_motor
@@ -22,6 +23,7 @@ class Intake:
         self.claw_motor.set_stopping(BrakeType.HOLD)
         self.elevator_motor_1.set_stopping(BrakeType.HOLD)
         self.elevator_motor_2.set_stopping(BrakeType.HOLD)
+
 
     def set_elevator_velocity(self, velocity):
         self.elevator_motor_1.spin(FORWARD)
@@ -64,6 +66,18 @@ class Intake:
     def stop_claw_motor(self):
         """Stop the claw motor"""
         self.claw_motor.set(0)
+        
+    def extend_claw_piston(self):
+        self.claw_piston.set(True)
+
+    def retract_claw_piston(self):
+        self.claw_piston.set(False)
+
+    def toggle_claw_piston(self):
+        if self.claw_piston.value():
+            self.retract_claw_piston()
+        else:
+            self.extend_claw_piston()
 
 
     def step_up(self, step_amount = 1):
