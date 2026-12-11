@@ -1,5 +1,4 @@
 # from ssl import PROTOCOL_SSLv23
-
 from VEXLib.Geometry.Translation2d import Translation2d
 from VEXLib.Util.time import wait_until_not, time
 from VEXLib.Util.Logging import Logger, NoLogger
@@ -41,7 +40,7 @@ from vex import (
     DigitalOut,
     TemperatureUnits,
     VoltageUnits,
-    CurrentUnits, Optical, AiVision,
+    CurrentUnits, Optical, AiVision, sleep,
 )
 
 SmartPorts = CompetitionSmartPorts
@@ -106,7 +105,8 @@ class Robot(RobotBase):
             Motor(SmartPorts.ELEVATOR_MOTOR_2, GearRatios.ELEVATOR_MOTOR_2, False),
             Motor(SmartPorts.FLOATING_INTAKE_MOTOR, GearRatios.FLOATING_INTAKE_MOTOR, True),
             Motor(SmartPorts.CLAW_MOTOR, GearRatios.CLAW_MOTOR, True),
-            DigitalOut(ThreeWirePorts.CLAW_PISTON)
+            DigitalOut(ThreeWirePorts.CLAW_PISTON_1),
+            DigitalOut(ThreeWirePorts.CLAW_PISTON_2)
         )
 
         self.screen = ScrollingScreen(self.brain.screen, Buffer(20))
@@ -305,7 +305,6 @@ class Robot(RobotBase):
 
     @robot_log.logged
     def on_autonomous(self):
-        self.intake.stop_intake()
         self.drivetrain.left_drivetrain_PID.pid_gains = self.user_preferences.PIDF_GAINS_LEFT_AUTO
         self.drivetrain.right_drivetrain_PID.pid_gains = self.user_preferences.PIDF_GAINS_RIGHT_AUTO
         self.drivetrain.odometry.pose.translation = Translation2d()
@@ -379,6 +378,9 @@ class Robot(RobotBase):
 
         self.controller.buttonR1.pressed(lambda: (self.intake.run_claw_motor(-1)))
         self.controller.buttonR1.released(self.intake.stop_claw_motor)
+
+        self.controller.buttonA.pressed(lambda: (self.intake.run_claw_motor(-0.3)))
+        self.controller.buttonA.released(self.intake.stop_claw_motor)
 
         self.controller.buttonL1.pressed(self.intake.toggle_claw_piston)
 

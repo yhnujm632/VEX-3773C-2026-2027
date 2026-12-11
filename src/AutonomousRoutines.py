@@ -86,15 +86,17 @@ class LeftAllianceGoal(AutonomousRoutine):
 
     @staticmethod
     def startup_angle():
-        return Rotation2d.from_degrees(0)
+        return Rotation2d.from_degrees(-68)
 
     def execute(self):
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(58), 0,
-                                                                   commands=[TimeBasedCommand(0.2, lambda:self.robot.intake.go_to_step(2))])
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), 90)
-        self.robot.intake.score()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), 90)
-        self.robot.intake.lower_elevator()
+        self.robot.intake.extend_claw_piston()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), -68,)
+        time.sleep(0.3)
+        self.robot.intake.run_claw_motor(-1)
+        time.sleep(0.3)
+        self.robot.intake.stop_claw_motor()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), -68,)
+        self.robot.intake.retract_claw_piston()
 
 
 class Left2AllianceGoal(AutonomousRoutine):
@@ -104,26 +106,29 @@ class Left2AllianceGoal(AutonomousRoutine):
 
     @staticmethod
     def startup_angle():
-        return Rotation2d.from_degrees(70)
+        return Rotation2d.from_degrees(-68)
 
     def execute(self):
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), 70,
-                                                                   commands=[TimeBasedCommand(0.2, lambda:self.robot.intake.go_to_step(2))])
-        self.robot.intake.score()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), 70,)
-        self.robot.intake.lower_elevator()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-65), 80,)
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), 0,)
-        self.robot.intake.run_intake()
-        self.robot.intake.run_claw_motor()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(10), 0,)
-        self.robot.intake.stop_intake()
+        self.robot.intake.extend_claw_piston()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), -68,)
+        time.sleep(0.3)
+        self.robot.intake.run_claw_motor(-1)
+        time.sleep(0.3)
         self.robot.intake.stop_claw_motor()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), 80,
-                                                                   commands=[TimeBasedCommand(0.2, lambda:self.robot.intake.go_to_step(4))])
-        self.robot.intake.score()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), 80)
-        self.robot.intake.lower_elevator()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), -68,)
+        self.robot.intake.retract_claw_piston()
+        return
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-60), -90,)
+        self.set_acceleration_factor(0.8)
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-20), 0,)
+        self.set_acceleration_factor(1)
+        self.robot.intake.run_claw_motor()
+        time.sleep(0.5)
+        self.robot.intake.stop_claw_motor()
+        self.robot.intake.extend_claw_piston()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(18), 0,)
+        self.robot.intake.step_up()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), -80,)
 
 
 class RightAllianceGoal(AutonomousRoutine):
@@ -133,16 +138,17 @@ class RightAllianceGoal(AutonomousRoutine):
 
     @staticmethod
     def startup_angle():
-        return Rotation2d.from_degrees(0)
+        return Rotation2d.from_degrees(68)
 
     def execute(self):
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(58), 0,
-                                                                   commands=[TimeBasedCommand(0.2, lambda:self.robot.intake.go_to_step(2))])
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), -90)
-        self.robot.intake.score()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), -90)
-        self.robot.intake.lower_elevator()
-
+        self.robot.intake.extend_claw_piston()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), 68,)
+        time.sleep(0.3)
+        self.robot.intake.run_claw_motor(-1)
+        time.sleep(0.3)
+        self.robot.intake.stop_claw_motor()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), 68,)
+        self.robot.intake.retract_claw_piston()
 
 class Right2AllianceGoal(AutonomousRoutine):
     name = "Right 2 Alliance Goal"
@@ -152,26 +158,17 @@ class Right2AllianceGoal(AutonomousRoutine):
 
     @staticmethod
     def startup_angle():
-        return Rotation2d.from_degrees(0)
+        return Rotation2d.from_degrees(68)
 
     def execute(self):
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(58), 0)
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), -90,
-                                                                   commands=[TimeBasedCommand(0.2, lambda:self.robot.intake.go_to_step(2))])
-        self.robot.intake.score()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), -90)
-        self.robot.intake.lower_elevator()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-60), -90)
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), 180)
-        self.robot.intake.run_claw_motor(1)
-        time.sleep(0.5)
+        self.robot.intake.extend_claw_piston()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), 68,)
+        time.sleep(0.3)
+        self.robot.intake.run_claw_motor(-1)
+        time.sleep(0.3)
         self.robot.intake.stop_claw_motor()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-60), 180)
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), -90,
-                                                                   commands=[TimeBasedCommand(0.2, lambda:self.robot.intake.go_to_step(2))])
-        self.robot.intake.score()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), -90)
-        self.robot.intake.lower_elevator()
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), 68,)
+        self.robot.intake.retract_claw_piston()
 
 
 class Square(AutonomousRoutine):

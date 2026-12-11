@@ -88,10 +88,8 @@ class CompetitionSmartPorts:
 
 class ThreeWirePorts:
     brain = Brain()
-    RAISE_SOLENOID = brain.three_wire_port.g
-    PISTON_ACTUATOR_SOLENOID = brain.three_wire_port.b
-    HOOD_SOLENOID = brain.three_wire_port.c
-    CLAW_PISTON = brain.three_wire_port.a
+    CLAW_PISTON_1 = brain.three_wire_port.g
+    CLAW_PISTON_2 = brain.three_wire_port.h
 
 
 class GearRatios:
@@ -117,7 +115,7 @@ class DrivetrainProperties:
     TURNING_THRESHOLD = Rotation2d.from_degrees(1)
     MOVEMENT_DISTANCE_THRESHOLD = Distance.from_centimeters(1)
     MOVEMENT_MAX_EXTRA_TIME = 1.6
-    MAX_ACHIEVABLE_SPEED = Velocity1d.from_meters_per_second(2.205) ##TODO test
+    MAX_ACHIEVABLE_SPEED = Velocity1d.from_meters_per_second(2.205)
     MOTOR_TO_WHEEL_GEAR_RATIO = 36 / 64
     WHEEL_DIAMETER = Distance.from_inches(3.233)
     WHEEL_CIRCUMFERENCE = circle_circumference(WHEEL_DIAMETER / 2)

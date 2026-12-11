@@ -7,8 +7,9 @@ from vex import DigitalOut, TorqueUnits, PERCENT, Color, Optical, Thread, FORWAR
 
 
 class Intake:
-    def __init__(self, elevator_motor_1: Motor, elevator_motor_2: Motor, intake_motor: Motor, claw_motor: Motor, claw_piston: DigitalOut):
-        self.claw_piston = claw_piston
+    def __init__(self, elevator_motor_1: Motor, elevator_motor_2: Motor, intake_motor: Motor, claw_motor: Motor, claw_piston_1: DigitalOut, claw_piston_2: DigitalOut):
+        self.claw_piston_1 = claw_piston_1
+        self.claw_piston_2 = claw_piston_2
         self.elevator_motor_1 = elevator_motor_1
         self.elevator_motor_2 = elevator_motor_2
         self.intake_motor = intake_motor
@@ -50,14 +51,14 @@ class Intake:
 
     def set_elevator_speed(self, speed):
         self.elevator_speed = speed
-
-    def run_intake(self, speed = 1):
-        """Run the intake motor at a specified speed."""
-        self.intake_motor.set(speed)
-
-    def stop_intake(self):
-        """Stop the intake motor"""
-        self.intake_motor.set(0)
+    #
+    # def run_intake(self, speed = 1):
+    #     """Run the intake motor at a specified speed."""
+    #     self.intake_motor.set(speed)
+    #
+    # def stop_intake(self):
+    #     """Stop the intake motor"""
+    #     self.intake_motor.set(0)
 
     def run_claw_motor(self, speed = 1):
         """Run the claw motor at a specified speed."""
@@ -66,15 +67,18 @@ class Intake:
     def stop_claw_motor(self):
         """Stop the claw motor"""
         self.claw_motor.set(0)
-        
+
     def extend_claw_piston(self):
-        self.claw_piston.set(True)
+        self.claw_piston_2.set(True)
+        self.claw_piston_1.set(True)
 
     def retract_claw_piston(self):
-        self.claw_piston.set(False)
+        self.claw_piston_2.set(False)
+        # time.sleep_ms(300)
+        self.claw_piston_1.set(False)
 
     def toggle_claw_piston(self):
-        if self.claw_piston.value():
+        if self.claw_piston_2.value():
             self.retract_claw_piston()
         else:
             self.extend_claw_piston()
@@ -106,7 +110,7 @@ class Intake:
                 self.elevator_motor_1.get() != 0 and
                 self.elevator_motor_1.torque(TorqueUnits.NM) > torque_threshold and
                 abs(self.elevator_motor_1.velocity(PERCENT)) < velocity_threshold
-         )
+        )
 
         current_time = time.time()
         if not is_stalled:

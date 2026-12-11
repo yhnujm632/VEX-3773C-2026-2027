@@ -245,7 +245,7 @@ class SimulatedLogger(Logger):
     def log(self, *parts, log_level=LogLevel.INFO):
         if self.is_logging:
             message_bytes = " ".join(map(str, parts))
-            print(f"[SimulatedLogger]:\t{message_bytes}")
+            print("[SimulatedLogger]:\t" + message_bytes)
 
 def format_time(seconds):
     millis = int((seconds % 1) * 1000)
