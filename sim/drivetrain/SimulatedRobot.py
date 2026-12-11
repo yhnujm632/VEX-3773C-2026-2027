@@ -1,3 +1,7 @@
+from Geometry.Pose2d import Pose2d
+from Geometry.Rotation2d import Rotation2d
+from Geometry.Translation1d import Translation1d
+from Geometry.Translation2d import Translation2d
 from sim.drivetrain.SimulatedBrain import SimulatedBrain
 from CompetitionRobot import Robot
 import Constants
@@ -5,11 +9,15 @@ from math import sin, cos
 
 
 class SimulatedRobot(Robot):
-    def __init__(self, brain: SimulatedBrain):
-        super().__init__(brain)
+    def __init__(self, enqueue=None):
+        super().__init__(SimulatedBrain())
+        self.enqueue = enqueue
         self.x = 0
         self.y = 0
         self.theta = 0
+
+    def set_enqueue(self, enqueue):
+        self.enqueue = enqueue
 
     def update_velocities(self, left_velocity: int | float, right_velocity: int | float, dt: int | float):
         """
@@ -35,7 +43,9 @@ class SimulatedRobot(Robot):
         self.y += dy
         self.theta += d_theta
 
-        print(f"{self.x}\t{self.y}")
+        print(type(Translation1d.from_meters(self.x)))
+        j = Translation2d(Translation1d.from_meters(self.x), Translation1d.from_meters(self.y))
+        print(j)
+        print(Pose2d(Translation2d(Translation1d.from_meters(self.x), Translation1d.from_meters(self.y)), Rotation2d.from_radians(self.theta)))
 
-
-SimulatedRobot(SimulatedBrain())
+        self.enqueue()

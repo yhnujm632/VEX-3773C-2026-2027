@@ -1,4 +1,5 @@
 import sys
+import threading
 
 from Geometry.Pose2d import Pose2d
 from Geometry.Translation2d import Translation2d
@@ -37,10 +38,12 @@ class Simulator:
     def __init__(self, autonomous_routine: AutonomousRoutine):
         self.autonomous_routine = autonomous_routine
         #self.autonomous_routine.robot = SimulatedRobot(SimulatedBrain())
-        self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain([], [], SimulatedInertial(Ports.PORT20), update_velocities=self.autonomous_routine.robot.update_velocities)
         self.canvas = Canvas()
+        self.autonomous_routine.robot.set_enqueue(self.canvas.enqueue)
+        self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain([], [], SimulatedInertial(Ports.PORT20), update_velocities=self.autonomous_routine.robot.update_velocities)
 
-        self.canvas.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(0)))
+
+        self.canvas.animate()
 
     def execute(self):
         self.autonomous_routine.execute()
@@ -58,9 +61,14 @@ class Test(AutonomousRoutine):
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_meters(1), 0)
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_meters(-3), 0)
 
-sim_robot = SimulatedRobot(SimulatedBrain())
-g = Simulator(Test(sim_robot))
+sim_robot = SimulatedRobot()
+sim = Simulator(Test(sim_robot))
+
+autonomous_thread = threading.Thread(target=sim.execute)
+autonomous_thread.start()
+autonomous_thread.join()
 
 #h.draw_robot(Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(r)))
-#i = input()
+
+sim.canvas.screen.mainloop()
 #g.execute()

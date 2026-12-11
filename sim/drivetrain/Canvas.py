@@ -3,6 +3,7 @@ import _tkinter
 from math import sin, cos, pi
 import time
 import pathlib
+import queue
 from queue import Queue
 
 from VEXLib.Geometry.Translation1d import Translation1d
@@ -19,6 +20,8 @@ class Canvas:
         self.screen.setup(450, 450)
         self.player = turtle.Turtle()
         self.player.hideturtle()
+        self.poses = Queue()
+        self.current_pose = Pose2d(Translation2d(Translation1d.from_centimeters(0), Translation1d.from_centimeters(0)), Rotation2d.from_degrees(0))
         try:
             print(str(ROBOT_MAP))
             self.screen.bgpic(str(ROBOT_MAP))
@@ -30,6 +33,18 @@ class Canvas:
 
     def update_screen(self):
         self.player.getscreen().update()
+
+    def enqueue(self, pose: Pose2d):
+        self.poses.put(pose)
+
+    def animate(self):
+        try:
+            robot_pose = self.poses.get_nowait()
+        except queue.Empty:
+            robot_pose = self.current_pose
+        self.current_pose = robot_pose
+        self.draw_robot(robot_pose)
+        self.screen.ontimer(self.animate, 5)
 
     def draw_robot(self, pose: Pose2d):
         self.pause_screen()
@@ -48,14 +63,13 @@ class Canvas:
         }
 
         robot_corners = [
-            (robot_bounds["right_width"][0] + robot_bounds["bottom_height"][0], robot_bounds["right_width"][1] + robot_bounds["bottom_height"][1]),
-            (robot_bounds["left_width"][0] + robot_bounds["bottom_height"][0], robot_bounds["left_width"][1] + robot_bounds["bottom_height"][1]),
-            (robot_bounds["left_width"][0] + robot_bounds["top_height"][0], robot_bounds["left_width"][1] + robot_bounds["top_height"][1]),
-            (robot_bounds["right_width"][0] + robot_bounds["top_height"][0], robot_bounds["right_width"][1] + robot_bounds["top_height"][1]),
+            (x_position + robot_bounds["right_width"][0] + robot_bounds["bottom_height"][0], y_position + robot_bounds["right_width"][1] + robot_bounds["bottom_height"][1]),
+            (x_position + robot_bounds["left_width"][0] + robot_bounds["bottom_height"][0], y_position + robot_bounds["left_width"][1] + robot_bounds["bottom_height"][1]),
+            (x_position + robot_bounds["left_width"][0] + robot_bounds["top_height"][0], y_position + robot_bounds["left_width"][1] + robot_bounds["top_height"][1]),
+            (x_position + robot_bounds["right_width"][0] + robot_bounds["top_height"][0], y_position + robot_bounds["right_width"][1] + robot_bounds["top_height"][1]),
         ]
 
         self.player.goto(robot_corners[0])
-        self.player.setheading(rotation)
 
         self.player.pendown()
         self.player.begin_fill()
