@@ -1,4 +1,4 @@
-from Geometry.Translation2d import Translation2d
+from VEXLib.Geometry.Translation2d import Translation2d
 from VEXLib.Math import is_near
 from VEXLib.Util.Logging import Logger
 
@@ -105,27 +105,28 @@ class Left2AllianceGoal(AutonomousRoutine):
 
     @staticmethod
     def startup_angle():
-        return Rotation2d.from_degrees(-68)
+        return Rotation2d.from_degrees(-69)
 
     def execute(self):
         self.robot.intake.extend_claw_piston()
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), -68,)
-        time.sleep(0.3)
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(60), -69,)
+        # time.sleep(0.3)
         self.robot.intake.run_claw_motor(-1)
         time.sleep(0.3)
         self.robot.intake.stop_claw_motor()
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-10), -68,)
         self.robot.intake.retract_claw_piston()
-        return
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-60), -90,)
         self.set_acceleration_factor(0.8)
-        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-20), 0,)
+        self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(-20), 2,)
         self.set_acceleration_factor(1)
-        self.robot.intake.run_claw_motor()
-        time.sleep(0.5)
+        self.robot.drivetrain.set_powers(-0.1, -0.1)
+        self.robot.intake.run_claw_motor(1)
+        time.sleep(1)
         self.robot.intake.stop_claw_motor()
         self.robot.intake.extend_claw_piston()
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(18), 0,)
+        return
         self.robot.intake.step_up()
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_centimeters(70), -80,)
 
