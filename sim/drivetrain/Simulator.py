@@ -1,14 +1,11 @@
 import sys
 import threading
 
-from Geometry.Pose2d import Pose2d
-from Geometry.Translation2d import Translation2d
 from sim.drivetrain.Canvas import Canvas
 from pathlib import Path
 
 from sim.drivetrain.SimulatedInertial import SimulatedInertial
 from vex import Ports
-from Geometry.Translation1d import Translation1d
 
 src_path = Path(__file__).resolve().parents[2] / "src"
 sys.path.insert(0, str(src_path))
@@ -46,7 +43,9 @@ class Simulator:
         self.canvas.animate()
 
     def execute(self):
+        print("Loading...")
         self.autonomous_routine.execute()
+        print("Calculations finished, beginning animation")
 
 class Test(AutonomousRoutine):
     name = "Test"

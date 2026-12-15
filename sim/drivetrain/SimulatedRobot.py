@@ -43,9 +43,4 @@ class SimulatedRobot(Robot):
         self.y += dy
         self.theta += d_theta
 
-        print(type(Translation1d.from_meters(self.x)))
-        j = Translation2d(Translation1d.from_meters(self.x), Translation1d.from_meters(self.y))
-        print(j)
-        print(Pose2d(Translation2d(Translation1d.from_meters(self.x), Translation1d.from_meters(self.y)), Rotation2d.from_radians(self.theta)))
-
-        self.enqueue()
+        self.enqueue(Pose2d(Translation2d.from_meters(self.x, self.y), Rotation2d.from_radians(self.theta)))

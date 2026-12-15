@@ -185,3 +185,89 @@ class SimulatedDrivetrain(Drivetrain):
             self.left_drivetrain_PID.reset(self.get_left_distance().to_meters())
             self.right_drivetrain_PID.reset(self.get_right_distance().to_meters())
             self.rotation_PID.reset(self.odometry.get_rotation().to_radians())
+
+
+    def turn_to(self, rotation: Rotation2d):
+        self.log.trace("Entering turn_to")
+        self.log.info("Turning to", rotation.to_degrees(), "degrees")
+
+        old_target_heading = self.rotation_PID.setpoint
+
+        new_target_heading = rotation.to_radians() * self.ANGLE_DIRECTION
+
+        self.log.debug(
+            "old_target_heading",
+            Units.radians_to_degrees(old_target_heading),
+            "degrees",
+        )
+        self.log.debug(
+            "new_target_heading",
+            Units.radians_to_degrees(new_target_heading),
+            "degrees",
+        )
+
+        angular_difference = MathUtil.smallest_angular_difference(
+            old_target_heading, new_target_heading
+        )
+        self.log.debug(
+            "Optimized angular_difference",
+            Units.radians_to_degrees(angular_difference),
+            "degrees",
+        )
+        self.log.debug("New target heading", new_target_heading, "degrees")
+
+        self.rotation_PID.setpoint = self.rotation_PID.setpoint + angular_difference
+        self.update_odometry()
+
+        self.left_drivetrain_PID.reset(self.get_left_distance().to_meters())
+        self.right_drivetrain_PID.reset(self.get_right_distance().to_meters())
+        self.rotation_PID.reset(self.odometry.get_rotation().to_radians())
+        start_time = time.time()
+        while True:
+            pid_output = -self.rotation_PID.update(self.odometry.get_rotation().to_radians())
+            debug_log.log_vars({
+                "turning_pid_output": pid_output,
+                "current_heading (rev)": self.odometry.get_rotation().to_revolutions(),
+                "target_heading (rev)": Rotation2d.from_radians(self.rotation_PID.setpoint).to_revolutions(),
+            })
+
+            if pid_output > 0.0:
+                pid_output += 0.03
+            else:
+                pid_output -= 0.03
+
+            # output = MathUtil.clamp(
+            #     pid_output,
+            #     -0.6,
+            #     0.6,
+            # )
+            output = pid_output
+
+            self.set_speed_zero_to_one(output, -output)
+            self.update_powers()
+            self.update_odometry()
+            # is_turning_slowly_enough = abs(self.odometry.inertial_sensor.gyro_rate(ZAXIS)) < DrivetrainProperties.TURNING_VELOCITY_THRESHOLD.to_degrees()
+            is_at_setpoint = self.rotation_PID.at_setpoint(self.odometry.get_rotation().to_radians(), threshold=self.TURNING_THRESHOLD.to_radians())
+            wheels_are_moving = abs(self.get_right_speed().to_centimeters_per_second()) + abs(self.get_right_speed().to_centimeters_per_second()) > 5
+            time_exceeded = (time.time() - start_time) > DrivetrainProperties.TURN_TIMEOUT_SECONDS
+            if (is_at_setpoint and not wheels_are_moving) or time_exceeded:
+                drivetrain_log.info("Turn finished, at_setpoint: {}, wheels_are_moving: {}, time_exceeded: {}".format(is_at_setpoint, wheels_are_moving, time_exceeded))
+
+                break
+        if not self.rotation_PID.at_setpoint(
+                self.odometry.get_rotation().to_radians(),
+                threshold=self.TURNING_THRESHOLD.to_radians()
+        ):
+            self.log.warn(
+                "Turn timed out, still",
+                Units.radians_to_degrees(
+                    self.rotation_PID.setpoint
+                    - self.odometry.get_rotation().to_radians()
+                ),
+                "degrees away",
+            )
+        self.set_speed_zero_to_one(0, 0)
+        self.set_powers(0, 0)
+        self.left_drivetrain_PID.reset(self.get_left_distance().to_meters())
+        self.right_drivetrain_PID.reset(self.get_right_distance().to_meters())
+        self.rotation_PID.reset(self.odometry.get_rotation().to_radians())
