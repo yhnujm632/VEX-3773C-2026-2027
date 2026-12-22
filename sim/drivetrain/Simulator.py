@@ -58,7 +58,9 @@ class Test(AutonomousRoutine):
 
     def execute(self):
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_meters(1), 0)
+        #self.robot.drivetrain.turn_to(Rotation2d.from_degrees(90))
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_meters(-3), 0)
+
 
 sim_robot = SimulatedRobot()
 sim = Simulator(Test(sim_robot))

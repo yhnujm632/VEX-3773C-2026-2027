@@ -43,4 +43,7 @@ class SimulatedRobot(Robot):
         self.y += dy
         self.theta += d_theta
 
+        self.drivetrain.odometry.inertial_sensor.rotation_value = Rotation2d.from_radians(self.theta).to_degrees()
+        print(self.drivetrain.odometry.inertial_sensor.rotation_value)
+
         self.enqueue(Pose2d(Translation2d.from_meters(self.x, self.y), Rotation2d.from_radians(self.theta)))

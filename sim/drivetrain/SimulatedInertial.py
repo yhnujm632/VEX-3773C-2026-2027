@@ -16,6 +16,25 @@ class SimulatedInertial(Inertial):
     def __init__(self, port):
         super().__init__(port)
         self._index = port
+        self.rotation_value = 0
+
+
+    def rotation(self, units=RotationUnits.DEG):
+        """ read the current rotation of the inertial sensor
+
+        rotation is not limited, it can be both positive and negative and shows the absolute angle of the gps.
+
+         Arguments:
+            units (optional) : The units to return the rotation in, default is DEGREES
+
+         Returns:
+            A value for heading in the range that is specified by the units.
+
+         Examples:
+            # get the current rotation for the inertial sensor\\
+            value = imu1.rotation()
+        """
+        return self.rotation_value
 
 # I haven't overridden any of the below functions, but I have them here
 # in case in the future I need to. I just selected the functions that I
@@ -95,23 +114,6 @@ class SimulatedInertial(Inertial):
            None
         """
         pass
-
-    def rotation(self, units=RotationUnits.DEG):
-        """ read the current rotation of the inertial sensor
-
-        rotation is not limited, it can be both positive and negative and shows the absolute angle of the gps.
-
-         Arguments:
-            units (optional) : The units to return the rotation in, default is DEGREES
-
-         Returns:
-            A value for heading in the range that is specified by the units.
-
-         Examples:
-            # get the current rotation for the inertial sensor\\
-            value = imu1.rotation()
-        """
-        return 20
 
     def is_calibrating(self):
         """ check the calibration status of the inertial sensor

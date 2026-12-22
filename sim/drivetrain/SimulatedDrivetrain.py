@@ -192,6 +192,7 @@ class SimulatedDrivetrain(Drivetrain):
         self.log.info("Turning to", rotation.to_degrees(), "degrees")
 
         old_target_heading = self.rotation_PID.setpoint
+        print("Old target heading::: " + str(old_target_heading))
 
         new_target_heading = rotation.to_radians() * self.ANGLE_DIRECTION
 
@@ -223,9 +224,11 @@ class SimulatedDrivetrain(Drivetrain):
         self.right_drivetrain_PID.reset(self.get_right_distance().to_meters())
         self.rotation_PID.reset(self.odometry.get_rotation().to_radians())
         start_time = time.time()
+        elapsed_time = 0
         while True:
+            time_interval = time.time() - elapsed_time - start_time
             pid_output = -self.rotation_PID.update(self.odometry.get_rotation().to_radians())
-            debug_log.log_vars({
+            self.log.log_vars({
                 "turning_pid_output": pid_output,
                 "current_heading (rev)": self.odometry.get_rotation().to_revolutions(),
                 "target_heading (rev)": Rotation2d.from_radians(self.rotation_PID.setpoint).to_revolutions(),
@@ -243,17 +246,17 @@ class SimulatedDrivetrain(Drivetrain):
             # )
             output = pid_output
 
-            self.set_speed_zero_to_one(output, -output)
+            self.update_velocities(output, -output, time_interval)
             self.update_powers()
             self.update_odometry()
-            # is_turning_slowly_enough = abs(self.odometry.inertial_sensor.gyro_rate(ZAXIS)) < DrivetrainProperties.TURNING_VELOCITY_THRESHOLD.to_degrees()
             is_at_setpoint = self.rotation_PID.at_setpoint(self.odometry.get_rotation().to_radians(), threshold=self.TURNING_THRESHOLD.to_radians())
             wheels_are_moving = abs(self.get_right_speed().to_centimeters_per_second()) + abs(self.get_right_speed().to_centimeters_per_second()) > 5
-            time_exceeded = (time.time() - start_time) > DrivetrainProperties.TURN_TIMEOUT_SECONDS
+            elapsed_time = time.time() - start_time
+            time_exceeded = elapsed_time > DrivetrainProperties.TURN_TIMEOUT_SECONDS
             if (is_at_setpoint and not wheels_are_moving) or time_exceeded:
-                drivetrain_log.info("Turn finished, at_setpoint: {}, wheels_are_moving: {}, time_exceeded: {}".format(is_at_setpoint, wheels_are_moving, time_exceeded))
-
+                self.log.info("Turn finished, at_setpoint: {}, wheels_are_moving: {}, time_exceeded: {}".format(is_at_setpoint, wheels_are_moving, time_exceeded))
                 break
+            time.sleep(0.01)
         if not self.rotation_PID.at_setpoint(
                 self.odometry.get_rotation().to_radians(),
                 threshold=self.TURNING_THRESHOLD.to_radians()
