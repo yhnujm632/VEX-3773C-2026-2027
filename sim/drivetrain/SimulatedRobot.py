@@ -36,14 +36,14 @@ class SimulatedRobot(Robot):
         velocity = (left_velocity + right_velocity) / 2
 
         d_theta = rate_of_rotation * dt
-        dx = velocity * cos(d_theta) * dt
-        dy = velocity * sin(d_theta) * dt
+        self.theta += d_theta
+
+        dx = velocity * cos(self.theta) * dt
+        dy = velocity * sin(self.theta) * dt
 
         self.x += dx
         self.y += dy
-        self.theta += d_theta
 
         self.drivetrain.odometry.inertial_sensor.rotation_value = Rotation2d.from_radians(self.theta).to_degrees()
-        print(self.drivetrain.odometry.inertial_sensor.rotation_value)
 
         self.enqueue(Pose2d(Translation2d.from_meters(self.x, self.y), Rotation2d.from_radians(self.theta)))

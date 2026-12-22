@@ -63,7 +63,7 @@ class Test(AutonomousRoutine):
 
 
 sim_robot = SimulatedRobot()
-sim = Simulator(Test(sim_robot))
+sim = Simulator(Square(sim_robot))
 
 autonomous_thread = threading.Thread(target=sim.execute)
 autonomous_thread.start()
