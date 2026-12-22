@@ -1,5 +1,4 @@
-
-
+from Geometry.Translation2d import Translation2d
 from VEXLib.Math import is_near
 from VEXLib.Util.Logging import Logger
 
@@ -179,6 +178,14 @@ class Square(AutonomousRoutine):
     @staticmethod
     def startup_angle():
         return Rotation2d.from_degrees(180)
+
+    @staticmethod
+    def startup_position():
+        return Translation2d.from_meters(0,0)
+
+    @staticmethod
+    def startup_pose():
+        pass
 
     def execute(self):
         self.robot.drivetrain.move_distance_towards_direction_trap(Translation1d.from_inches(24), 180)

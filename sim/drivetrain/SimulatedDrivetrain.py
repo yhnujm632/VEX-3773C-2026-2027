@@ -1,3 +1,4 @@
+import math
 import time
 
 from Algorithms.TrapezoidProfile import TrapezoidProfile, Constraints, State
@@ -195,7 +196,10 @@ class SimulatedDrivetrain(Drivetrain):
         print("Old target heading::: " + str(old_target_heading))
 
         new_target_heading = rotation.to_radians() * self.ANGLE_DIRECTION
+        print("New target heading::: " + str(new_target_heading))
 
+
+        print("Real current heading::: " + str(self.odometry.get_rotation().to_radians()))
         self.log.debug(
             "old_target_heading",
             Units.radians_to_degrees(old_target_heading),
@@ -274,3 +278,4 @@ class SimulatedDrivetrain(Drivetrain):
         self.left_drivetrain_PID.reset(self.get_left_distance().to_meters())
         self.right_drivetrain_PID.reset(self.get_right_distance().to_meters())
         self.rotation_PID.reset(self.odometry.get_rotation().to_radians())
+        print("Real final heading::: " + str(self.odometry.get_rotation().to_degrees()))

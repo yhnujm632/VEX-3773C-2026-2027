@@ -37,6 +37,7 @@ class Simulator:
         #self.autonomous_routine.robot = SimulatedRobot(SimulatedBrain())
         self.canvas = Canvas()
         self.autonomous_routine.robot.set_enqueue(self.canvas.enqueue)
+        self.autonomous_routine.robot.set_startup_angle(autonomous_routine.startup_angle().to_radians())
         self.autonomous_routine.robot.drivetrain = SimulatedDrivetrain([], [], SimulatedInertial(Ports.PORT20), update_velocities=self.autonomous_routine.robot.update_velocities)
 
 

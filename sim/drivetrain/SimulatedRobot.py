@@ -9,12 +9,16 @@ from math import sin, cos
 
 
 class SimulatedRobot(Robot):
-    def __init__(self, enqueue=None):
+    def __init__(self, enqueue=None, startup_angle=0):
         super().__init__(SimulatedBrain())
         self.enqueue = enqueue
         self.x = 0
         self.y = 0
-        self.theta = 0
+        self.theta = startup_angle # rads
+
+    def set_startup_angle(self, startup_angle):
+        self.theta = startup_angle
+        self.drivetrain.odometry.inertial_sensor.rotation_value = Rotation2d.from_radians(self.theta).to_degrees()
 
     def set_enqueue(self, enqueue):
         self.enqueue = enqueue

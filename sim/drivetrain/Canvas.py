@@ -47,6 +47,8 @@ class Canvas:
         self.screen.ontimer(self.animate, 5)
 
     def draw_robot(self, pose: Pose2d):
+        print("Drawing robot ")
+
         self.pause_screen()
         self.player.clear()
         self.player.color("#0f0")
